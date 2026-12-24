@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import RowList from '../../components/RowList.astro';
+import { getArtigos, formatDate } from '../../lib/artigos';
+import { pillars } from '../../data/site';
+
+const artigos = await getArtigos();
+const pillarName = (code: string) => pillars.find((pillar) => pillar.code === code)?.name ?? code;
+
+const rows = artigos.map((artigo) => ({
+  title: artigo.data.title,
+  meta: `${pillarName(artigo.data.pillar)} · ${formatDate(artigo.data.pubDate)}`,
+  href: `/artigos/${artigo.id}/`,
+  cta: 'Ler',
+}));
+---
+
+<Base title="Artigos" description="Artigos de Emanuel Gomes sobre qualidade de software, automação, IA e liderança.">
+  <PageHero eyebrow="04 · Artigos" title="Opinião com argumento." lead="Para você aplicar na próxima sprint." />
+  <RowList rows={rows} empty="O primeiro artigo sai em breve." />
+</Base>

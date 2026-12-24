@@ -1,0 +1,195 @@
+---
+import { profile } from '../data/site';
+---
+
+<section class="hero" data-spotlight>
+  <div class="orb o1" aria-hidden="true"></div>
+  <div class="orb o2" aria-hidden="true"></div>
+  <div class="floor" aria-hidden="true"></div>
+  <div class="spot" aria-hidden="true"></div>
+
+  <div class="wrap inner">
+    <p class="pill"><span class="dot" aria-hidden="true"></span>{profile.name} · {profile.role}</p>
+    <h1>
+      Qualidade<br /><span class="outline">que</span> <span class="hot">escala.</span>
+    </h1>
+    <p class="lead">{profile.tagline}</p>
+    <div class="actions">
+      <a href="#explore" class="btn btn--coral">Conheça meu trabalho</a>
+      <a href="/artigos/" class="btn btn--ghost">Ler artigos</a>
+    </div>
+  </div>
+
+  <a href="#manifesto" class="down" aria-label="Rolar para a próxima seção">↓</a>
+</section>
+
+<script>
+  const hero = document.querySelector<HTMLElement>('[data-spotlight]');
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  hero?.addEventListener('pointermove', (event) => {
+    if (calm.matches) return;
+    const box = hero.getBoundingClientRect();
+    hero.style.setProperty('--sx', `${event.clientX - box.left}px`);
+    hero.style.setProperty('--sy', `${event.clientY - box.top}px`);
+  });
+</script>
+
+<style>
+  .hero {
+    --sx: 50%;
+    --sy: 42%;
+    position: relative;
+    overflow: hidden;
+    min-height: clamp(720px, 100svh, 1100px);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .o1 {
+    width: min(560px, 70vw);
+    aspect-ratio: 1;
+    right: 4%;
+    top: 28%;
+    background: var(--coral);
+    opacity: 0.5;
+    animation: drift1 14s ease-in-out infinite alternate;
+  }
+
+  .o2 {
+    width: min(520px, 65vw);
+    aspect-ratio: 1;
+    left: 6%;
+    top: 46%;
+    background: var(--ceu);
+    opacity: 0.4;
+    animation: drift2 18s ease-in-out infinite alternate;
+  }
+
+  .floor {
+    position: absolute;
+    left: -30%;
+    right: -30%;
+    bottom: -150px;
+    height: 480px;
+    transform: perspective(520px) rotateX(64deg);
+    background-image:
+      linear-gradient(rgb(143 179 232 / 0.34) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(143 179 232 / 0.34) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: linear-gradient(transparent, #000 75%);
+    animation: floor 2.4s linear infinite;
+  }
+
+  .spot {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(520px circle at var(--sx) var(--sy), rgb(243 239 231 / 0.13), transparent 70%);
+  }
+
+  .inner {
+    position: relative;
+    flex: 1;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 34px;
+    text-align: center;
+    padding-block: 150px;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 18px;
+    border: 1px solid var(--linha-forte);
+    border-radius: 999px;
+    background: rgb(19 33 63 / 0.75);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--coral);
+  }
+
+  h1 {
+    font-size: clamp(48px, 11vw, 172px);
+    line-height: 0.9;
+    font-weight: 600;
+    letter-spacing: -0.06em;
+  }
+
+  .outline {
+    color: transparent;
+    -webkit-text-stroke: 2px var(--papel);
+  }
+
+  .hot {
+    color: var(--coral);
+  }
+
+  .lead {
+    max-width: 520px;
+    font-size: 20px;
+    line-height: 1.55;
+    font-weight: 300;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+  }
+
+  .down {
+    position: absolute;
+    left: 50%;
+    bottom: 36px;
+    margin-left: -24px;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--papel);
+    border-radius: 50%;
+    background: var(--noite);
+    font-size: 20px;
+    animation: bob 1.8s ease-in-out infinite alternate;
+  }
+
+  @keyframes drift1 {
+    to {
+      transform: translate(-160px, 80px) scale(1.15);
+    }
+  }
+
+  @keyframes drift2 {
+    to {
+      transform: translate(200px, -100px) scale(0.9);
+    }
+  }
+
+  @keyframes floor {
+    to {
+      background-position:
+        0 64px,
+        0 0;
+    }
+  }
+
+  @keyframes bob {
+    to {
+      transform: translateY(8px);
+    }
+  }
+</style>

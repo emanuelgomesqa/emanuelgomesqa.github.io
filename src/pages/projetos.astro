@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import RowList from '../components/RowList.astro';
+import { projects } from '../data/site';
+
+const rows = projects.map((item) => ({
+  title: item.name,
+  meta: `${item.pillar} · ${item.year}`,
+  detail: item.summary,
+  href: item.url,
+  cta: 'Ver projeto',
+  external: true,
+}));
+---
+
+<Base title="Projetos" description="Trabalho selecionado de Emanuel Gomes.">
+  <PageHero eyebrow="03 · Projetos" title="Trabalho selecionado." />
+  <RowList rows={rows} empty="Os projetos entram aqui em breve." />
+</Base>

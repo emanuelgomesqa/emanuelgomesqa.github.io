@@ -1,0 +1,64 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  lead?: string;
+}
+
+const { eyebrow, title, lead } = Astro.props;
+---
+
+<section class="page-hero">
+  <div class="orb glow" aria-hidden="true"></div>
+  <div class="wrap inner">
+    <p class="eyebrow">{eyebrow}</p>
+    <h1>{title}</h1>
+    {lead && <p class="lead muted">{lead}</p>}
+  </div>
+</section>
+
+<style>
+  .page-hero {
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--linha);
+  }
+
+  .glow {
+    width: min(520px, 80vw);
+    aspect-ratio: 1;
+    right: -6%;
+    top: -180px;
+    background: var(--ceu);
+    opacity: 0.34;
+    animation: sway 12s ease-in-out infinite alternate;
+  }
+
+  .inner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding-block: clamp(170px, 20vw, 230px) clamp(56px, 8vw, 96px);
+  }
+
+  h1 {
+    font-size: clamp(44px, 9vw, 132px);
+    line-height: 0.94;
+    font-weight: 600;
+    letter-spacing: -0.06em;
+  }
+
+  .lead {
+    max-width: 560px;
+    font-size: 20px;
+    line-height: 1.55;
+    font-weight: 300;
+  }
+
+  @keyframes sway {
+    to {
+      transform: translate(-120px, 60px) scale(1.15);
+    }
+  }
+</style>

@@ -1,0 +1,71 @@
+---
+import { profile } from '../data/site';
+---
+
+<section id="manifesto" class="wrap manifesto">
+  <p class="quote">{profile.manifesto[0]}<span>{profile.manifesto[1]}</span></p>
+  <div class="who">
+    <img src={profile.photo} alt={`Foto de ${profile.name}`} width="76" height="76" loading="lazy" />
+    <div>
+      <p class="name">{profile.name}</p>
+      <p class="muted bio">{profile.bio}</p>
+    </div>
+    <a href="/trajetoria/" class="more">Sobre mim →</a>
+  </div>
+</section>
+
+<style>
+  .manifesto {
+    padding-block: var(--section);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 48px;
+    text-align: center;
+  }
+
+  .quote {
+    max-width: 1000px;
+    font-size: clamp(32px, 5.4vw, 76px);
+    line-height: 1.04;
+    font-weight: 500;
+    letter-spacing: -0.045em;
+  }
+
+  .quote span {
+    color: var(--coral);
+  }
+
+  .who {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    text-align: left;
+  }
+
+  img {
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid var(--linha-forte);
+  }
+
+  .name {
+    font-weight: 600;
+  }
+
+  .bio {
+    font-size: 15px;
+  }
+
+  .more {
+    margin-left: 12px;
+    padding: 12px 4px;
+    border-bottom: 1px solid var(--ceu);
+    font-size: 15px;
+    font-weight: 500;
+  }
+</style>

@@ -1,0 +1,86 @@
+---
+import { profile, social } from '../data/site';
+---
+
+<section id="contato" class="contact">
+  <div class="orb glow" aria-hidden="true"></div>
+  <div class="wrap inner">
+    <h2>Vamos<br />conversar?</h2>
+    <a href={`mailto:${profile.email}`} class="btn btn--paper mail">{profile.email}</a>
+    <ul>
+      {
+        social.map((item) => (
+          <li>
+            <a href={item.href} rel="me noopener" target="_blank">
+              {item.label} ↗
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .contact {
+    position: relative;
+    overflow: hidden;
+    border-top: 1px solid var(--linha);
+  }
+
+  .glow {
+    width: min(620px, 90vw);
+    height: 420px;
+    left: 50%;
+    top: 120px;
+    translate: -50% 0;
+    background: var(--coral);
+    opacity: 0.36;
+    animation: pulse 9s ease-in-out infinite alternate;
+  }
+
+  .inner {
+    position: relative;
+    padding-block: var(--section) clamp(80px, 9vw, 110px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    text-align: center;
+  }
+
+  h2 {
+    font-size: clamp(44px, 9vw, 140px);
+    line-height: 0.92;
+    font-weight: 600;
+    letter-spacing: -0.06em;
+  }
+
+  .mail {
+    padding: 18px 34px;
+    font-size: 18px;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 34px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 16px;
+  }
+
+  li a {
+    display: inline-block;
+    padding-block: 12px;
+  }
+
+  @keyframes pulse {
+    to {
+      scale: 1.2;
+      opacity: 0.5;
+    }
+  }
+</style>
