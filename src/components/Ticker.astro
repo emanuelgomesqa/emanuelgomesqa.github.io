@@ -1,0 +1,55 @@
+---
+import { pillars } from '../data/site';
+---
+
+<div class="ticker">
+  <div class="track">
+    {
+      [0, 1].map((copy) => (
+        <ul aria-hidden={copy === 1 ? 'true' : undefined}>
+          {pillars.map((pillar) => (
+            <li>{pillar.name}</li>
+          ))}
+        </ul>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .ticker {
+    overflow: hidden;
+    border-block: 1px solid var(--linha);
+    padding-block: 22px;
+  }
+
+  .track {
+    display: flex;
+    width: max-content;
+    animation: tick 28s linear infinite;
+  }
+
+  ul {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    white-space: nowrap;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  li::before {
+    content: '✦';
+    color: var(--coral);
+    margin-inline: 28px;
+  }
+
+  @keyframes tick {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+</style>

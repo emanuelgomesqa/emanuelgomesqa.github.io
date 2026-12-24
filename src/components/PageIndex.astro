@@ -1,0 +1,82 @@
+---
+import { nav } from '../data/site';
+---
+
+<section id="explore" class="wrap explore">
+  <h2 class="eyebrow">Explore</h2>
+  <ul>
+    {
+      nav.map((item) => (
+        <li>
+          <a href={item.href}>
+            <span class="n">{item.n}</span>
+            <span class="label">{item.label}</span>
+            <span class="sub muted">{item.sub}</span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .explore {
+    padding-bottom: var(--section);
+    scroll-margin-top: 40px;
+  }
+
+  h2 {
+    padding-bottom: 22px;
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px 32px;
+    padding-block: 26px;
+    border-top: 1px solid var(--linha);
+    transition:
+      padding-left 0.35s ease,
+      color 0.2s ease;
+  }
+
+  li:last-child a {
+    border-bottom: 1px solid var(--linha);
+  }
+
+  a:hover {
+    padding-left: 28px;
+  }
+
+  .n {
+    width: 40px;
+    font-size: 15px;
+    color: var(--nevoa);
+  }
+
+  .label {
+    flex: 999 1 300px;
+    min-width: 0;
+    font-size: clamp(40px, 7.4vw, 108px);
+    line-height: 1;
+    font-weight: 500;
+    letter-spacing: -0.055em;
+  }
+
+  .sub {
+    flex: 1 1 200px;
+  }
+
+  .arrow {
+    font-size: 30px;
+    color: var(--coral);
+  }
+</style>

@@ -1,0 +1,100 @@
+---
+// Lista minimalista em linhas, usada em Certificações, Projetos e Artigos.
+export interface Row {
+  title: string;
+  meta: string;
+  detail?: string;
+  href?: string;
+  cta?: string;
+  external?: boolean;
+}
+
+interface Props {
+  rows: Row[];
+  empty: string;
+}
+
+const { rows, empty } = Astro.props;
+---
+
+{
+  rows.length === 0 ? (
+    <p class="wrap empty muted">{empty}</p>
+  ) : (
+    <ul class="wrap rows">
+      {rows.map((row) => {
+        const Tag = row.href ? 'a' : 'div';
+        const link = row.href
+          ? { href: row.href, ...(row.external ? { target: '_blank', rel: 'noopener' } : {}) }
+          : {};
+        return (
+          <li>
+            <Tag class="row" {...link}>
+              <span class="meta muted">{row.meta}</span>
+              <span class="main">
+                <span class="title">{row.title}</span>
+                {row.detail && <span class="detail muted">{row.detail}</span>}
+              </span>
+              {row.href && <span class="cta">{row.cta ?? 'Abrir'} {row.external ? '↗' : '→'}</span>}
+            </Tag>
+          </li>
+        );
+      })}
+    </ul>
+  )
+}
+
+<style>
+  .rows {
+    list-style: none;
+    margin-block: 0;
+    padding-block: clamp(40px, 6vw, 72px) var(--section);
+  }
+
+  .empty {
+    padding-block: clamp(56px, 8vw, 96px) var(--section);
+    font-size: 20px;
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px 32px;
+    padding-block: 30px;
+    border-bottom: 1px solid var(--linha);
+    transition:
+      padding-left 0.35s ease,
+      color 0.2s ease;
+  }
+
+  a.row:hover {
+    padding-left: 24px;
+  }
+
+  .meta {
+    flex: 0 0 170px;
+    font-size: 15px;
+  }
+
+  .main {
+    flex: 999 1 320px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .title {
+    font-size: clamp(26px, 3.6vw, 48px);
+    line-height: 1.05;
+    font-weight: 500;
+    letter-spacing: -0.04em;
+  }
+
+  .cta {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--coral);
+  }
+</style>

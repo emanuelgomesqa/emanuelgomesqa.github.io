@@ -1,0 +1,17 @@
+/* Cores e tipos da marca emanuel.gomes (ver Logomarca-emanuel-gomes/LEIA-ME.md) */
+:root {
+  --noite: #0b1426;
+  --marinho: #13213f;
+  --papel: #f3efe7;
+  --coral: #ff6b4a;
+  --ceu: #8fb3e8;
+  --nevoa: #a7b3cc;
+  --linha: #24345c;
+  --linha-forte: #2b3d69;
+
+  --font: 'Geist Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --wrap: 1240px;
+  --gutter: clamp(20px, 5vw, 56px);
+  --section: clamp(88px, 12vw, 150px);
+}

@@ -1,0 +1,35 @@
+---
+import { profile } from '../data/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="wrap row">
+    <p>© {year} {profile.name}. Todos os direitos reservados.</p>
+    <img src="/brand/logo-descritor.svg" alt="emanuel.gomes · Quality Engineering" width="210" height="60" loading="lazy" />
+  </div>
+</footer>
+
+<style>
+  .footer {
+    border-top: 1px solid var(--linha);
+    font-size: 14px;
+    color: var(--nevoa);
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 24px;
+    padding-block: 14px;
+  }
+
+  img {
+    height: 60px;
+    width: auto;
+    margin-right: -14px;
+  }
+</style>

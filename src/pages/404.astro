@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+---
+
+<Base title="Página não encontrada">
+  <PageHero eyebrow="Erro 404" title="Essa página não passou no teste." lead="O endereço não existe ou mudou de lugar." />
+  <div class="wrap back">
+    <a href="/" class="btn btn--coral">Voltar para o início</a>
+  </div>
+</Base>
+
+<style>
+  .back {
+    padding-block: 56px var(--section);
+  }
+</style>

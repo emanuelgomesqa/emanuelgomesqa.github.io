@@ -1,0 +1,92 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import { getArtigos, formatDate } from '../../lib/artigos';
+import { pillars } from '../../data/site';
+
+export async function getStaticPaths() {
+  const artigos = await getArtigos();
+  return artigos.map((artigo) => ({ params: { slug: artigo.id }, props: { artigo } }));
+}
+
+const { artigo } = Astro.props;
+const { Content } = await render(artigo);
+const pillar = pillars.find((item) => item.code === artigo.data.pillar)?.name ?? artigo.data.pillar;
+---
+
+<Base title={artigo.data.title} description={artigo.data.description}>
+  <PageHero eyebrow={`${pillar} · ${formatDate(artigo.data.pubDate)}`} title={artigo.data.title} />
+  <article class="wrap prose">
+    <Content />
+    <a href="/artigos/" class="back">← Todos os artigos</a>
+  </article>
+</Base>
+
+<style>
+  .prose {
+    max-width: 760px;
+    padding-block: clamp(48px, 7vw, 88px) var(--section);
+    font-size: 19px;
+    line-height: 1.7;
+  }
+
+  .prose :global(h2) {
+    margin: 2.2em 0 0.6em;
+    font-size: 32px;
+    line-height: 1.15;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+
+  .prose :global(h3) {
+    margin: 1.8em 0 0.5em;
+    font-size: 24px;
+    line-height: 1.2;
+    font-weight: 600;
+  }
+
+  .prose :global(p),
+  .prose :global(ul),
+  .prose :global(ol),
+  .prose :global(pre),
+  .prose :global(blockquote) {
+    margin: 0 0 1.2em;
+  }
+
+  .prose :global(a) {
+    color: var(--ceu);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .prose :global(blockquote) {
+    padding-left: 20px;
+    border-left: 2px solid var(--coral);
+    color: var(--nevoa);
+  }
+
+  .prose :global(pre) {
+    padding: 20px;
+    border: 1px solid var(--linha);
+    border-radius: 12px;
+    overflow-x: auto;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .prose :global(:not(pre) > code) {
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: var(--marinho);
+    font-size: 0.9em;
+  }
+
+  .back {
+    display: inline-block;
+    margin-top: 40px;
+    padding-block: 12px;
+    font-size: 16px;
+    font-weight: 500;
+  }
+</style>

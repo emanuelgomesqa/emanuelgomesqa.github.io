@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import RowList from '../components/RowList.astro';
+import { certifications } from '../data/site';
+
+const rows = certifications.map((item) => ({
+  title: item.name,
+  meta: `${item.issuer} · ${item.year}`,
+  href: item.url,
+  cta: 'Ver credencial',
+  external: true,
+}));
+---
+
+<Base title="Certificações" description="Certificações de Emanuel Gomes, com link para a credencial.">
+  <PageHero eyebrow="02 · Certificações" title="Comprovado, não prometido." lead="Cada certificação leva à credencial verificável." />
+  <RowList rows={rows} empty="As certificações entram aqui em breve." />
+</Base>
