@@ -1,0 +1,16 @@
+# Copie este arquivo para a VPS e rode: docker compose up -d
+# Para atualizar depois de um novo push: docker compose pull && docker compose up -d
+services:
+  site:
+    image: ghcr.io/emanuelgomesqa/emanuelgomesqa.github.io:latest
+    restart: unless-stopped
+    ports:
+      # Só local: o proxy da VPS (nginx, Caddy, Traefik) encaminha o domínio para cá
+      - "127.0.0.1:8080:8080"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
