@@ -1,20 +1,147 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
-import RowList from '../components/RowList.astro';
-import { projects } from '../data/site';
+import { profile } from '../data/site';
 
-const rows = projects.map((item) => ({
-  title: item.name,
-  meta: `${item.pillar} · ${item.year}`,
-  detail: item.summary,
-  href: item.url,
-  cta: 'Ver projeto',
-  external: true,
-}));
+const githubUrl = `https://github.com/${profile.github}`;
 ---
 
-<Base title="Projetos" description="Trabalho selecionado de Emanuel Gomes.">
-  <PageHero eyebrow="03 · Projetos" title="Trabalho selecionado." />
-  <RowList rows={rows} empty="Os projetos entram aqui em breve." />
+<Base title="Projetos" description="Repositórios públicos de Emanuel Gomes no GitHub.">
+  <PageHero path="projetos" title="Projetos" lead="Meus repositórios públicos no GitHub, do atualizado mais recentemente para o mais antigo." />
+  <div class="wrap projects">
+    <p class="status muted" data-status role="status">Carregando os repositórios do GitHub.</p>
+    <ul data-repos data-user={profile.github}></ul>
+    <a href={githubUrl} class="btn btn--ghost" target="_blank" rel="noopener">Abrir meu perfil no GitHub</a>
+  </div>
 </Base>
+
+<script>
+  interface Repo {
+    name: string;
+    description: string | null;
+    html_url: string;
+    language: string | null;
+    fork: boolean;
+    archived: boolean;
+    pushed_at: string;
+  }
+
+  const list = document.querySelector<HTMLUListElement>('[data-repos]');
+  const status = document.querySelector<HTMLElement>('[data-status]');
+
+  function element(tag: string, className: string, text: string) {
+    const node = document.createElement(tag);
+    node.className = className;
+    node.textContent = text;
+    return node;
+  }
+
+  async function load() {
+    if (!list || !status) return;
+    try {
+      const response = await fetch(`https://api.github.com/users/${list.dataset.user}/repos?sort=pushed&per_page=30`);
+      if (!response.ok) throw new Error(String(response.status));
+      const user = list.dataset.user;
+      // Fora da lista: forks, arquivados, o repositório deste site e o do perfil.
+      const repos = ((await response.json()) as Repo[])
+        .filter((repo) => !repo.fork && !repo.archived && repo.name !== user && !repo.name.endsWith('.github.io'))
+        .slice(0, 10);
+
+      if (repos.length === 0) {
+        status.textContent = 'Nenhum repositório público por enquanto. Veja o perfil no GitHub.';
+        return;
+      }
+
+      for (const repo of repos) {
+        const year = new Date(repo.pushed_at).getFullYear();
+        const link = document.createElement('a');
+        link.href = repo.html_url;
+        link.target = '_blank';
+        link.rel = 'noopener';
+        link.append(
+          element('span', 'meta', [repo.language, year].filter(Boolean).join(', ')),
+          element('strong', 'name', repo.name),
+        );
+        if (repo.description) link.append(element('span', 'about', repo.description));
+        const item = document.createElement('li');
+        item.append(link);
+        list.append(item);
+      }
+      status.remove();
+    } catch {
+      status.textContent = 'Não consegui carregar a lista agora. Os repositórios estão no perfil do GitHub.';
+    }
+  }
+
+  load();
+</script>
+
+<style>
+  .projects {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 32px;
+    padding-block: clamp(32px, 5vw, 56px) var(--section);
+  }
+
+  ul {
+    align-self: stretch;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  ul:empty {
+    display: none;
+  }
+
+  /* Os itens são criados pelo script, por isso :global. */
+  ul :global(a) {
+    display: grid;
+    grid-template-columns: minmax(0, 200px) minmax(0, 1fr);
+    align-items: baseline;
+    gap: 4px 32px;
+    padding-block: 22px;
+    border-bottom: 1px solid var(--linha);
+  }
+
+  ul :global(li:first-child a) {
+    border-top: 1px solid var(--linha);
+  }
+
+  ul :global(.meta) {
+    grid-row: span 2;
+    font-family: var(--mono);
+    font-size: 14px;
+    color: var(--nevoa);
+  }
+
+  ul :global(.name) {
+    font-family: var(--mono);
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    font-size: clamp(19px, 2.4vw, 26px);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+
+  ul :global(.about) {
+    grid-column: 2;
+    color: var(--nevoa);
+  }
+
+  @media (max-width: 640px) {
+    ul :global(a) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    ul :global(.meta) {
+      grid-row: auto;
+    }
+
+    ul :global(.about) {
+      grid-column: 1;
+    }
+  }
+</style>

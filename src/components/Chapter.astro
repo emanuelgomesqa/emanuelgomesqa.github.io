@@ -1,0 +1,151 @@
+---
+import { chapter, assertions, profile } from '../data/site';
+---
+
+<section class="chapter" id="chapter">
+  <div class="wrap grid">
+    <div class="about">
+      <h2 class="section-title">O chapter de Quality Engineering na {profile.company}</h2>
+      <p class="lead">
+        O chapter é a comunidade que atravessa as squads e responde por como a qualidade é feita no ecossistema de
+        pagamentos. Meu trabalho é fazer cada pessoa de QE crescer e cada squad entregar com a mesma régua.
+      </p>
+      <dl>
+        {
+          chapter.map((item) => (
+            <div>
+              <dt>{item.name}</dt>
+              <dd>{item.text}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+
+    <aside class="spec" aria-labelledby="spec-title">
+      <p class="file" aria-hidden="true">qualidade.spec.ts</p>
+      <h3 id="spec-title">As métricas que acompanho</h3>
+      <p class="note">Cada uma vira uma asserção no meu dia a dia.</p>
+      <ul>
+        {
+          assertions.map((item) => (
+            <li>
+              <code>{item.code}</code>
+              <span>{item.text}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<style>
+  .chapter {
+    background: var(--marinho);
+    border-block: 1px solid var(--linha);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(40px, 6vw, 80px);
+    padding-block: var(--section);
+  }
+
+  .about {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  dl {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 32px;
+    margin-top: 18px;
+  }
+
+  dt {
+    font-family: var(--mono);
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    font-size: 20px;
+  }
+
+  dt::before {
+    content: '.';
+    color: var(--coral);
+  }
+
+  dd {
+    margin-top: 6px;
+    font-size: 16px;
+    color: var(--nevoa);
+  }
+
+  .spec {
+    background: var(--noite);
+    border: 1px solid var(--linha-forte);
+    border-radius: var(--radius);
+    padding: 0 clamp(20px, 3vw, 30px) 10px;
+  }
+
+  .file {
+    margin-inline: calc(-1 * clamp(20px, 3vw, 30px));
+    padding: 12px clamp(20px, 3vw, 30px);
+    border-bottom: 1px solid var(--linha);
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--nevoa);
+  }
+
+  h3 {
+    margin-top: 24px;
+    font-size: 22px;
+  }
+
+  .note {
+    margin-top: 6px;
+    font-size: 15px;
+    color: var(--nevoa);
+  }
+
+  ul {
+    list-style: none;
+    margin: 18px 0 0;
+    padding: 0;
+  }
+
+  li {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-block: 14px;
+    border-top: 1px solid var(--linha);
+  }
+
+  code {
+    font-size: 14px;
+    color: var(--ceu);
+    overflow-wrap: anywhere;
+  }
+
+  li span {
+    font-size: 15px;
+    color: var(--nevoa);
+  }
+
+  @media (max-width: 900px) {
+    .grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 520px) {
+    dl {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

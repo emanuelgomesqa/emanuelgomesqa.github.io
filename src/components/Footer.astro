@@ -6,8 +6,8 @@ const year = new Date().getFullYear();
 
 <footer class="footer">
   <div class="wrap row">
-    <p>© {year} {profile.name}. Todos os direitos reservados.</p>
     <img src="/brand/logo-descritor.svg" alt="emanuel.gomes · Quality Engineering" width="210" height="60" loading="lazy" />
+    <p>© {year} {profile.name}. {profile.city}.</p>
   </div>
 </footer>
 
@@ -23,13 +23,13 @@ const year = new Date().getFullYear();
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 8px 24px;
-    padding-block: 14px;
+    gap: 4px 24px;
+    padding-block: 12px;
   }
 
   img {
-    height: 60px;
+    height: 64px;
     width: auto;
-    margin-right: -14px;
+    margin-left: -16px;
   }
 </style>

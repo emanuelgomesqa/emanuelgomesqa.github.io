@@ -14,12 +14,12 @@ const { title, steps } = Astro.props;
   <ol>
     {
       steps.map((step) => (
-        <li>
-          <p class="period muted">{step.period}</p>
+        <li class:list={{ current: step.current }}>
+          <p class="period">{step.period}</p>
           <div>
             <h3>{step.title}</h3>
             <p class="place">{step.place}</p>
-            {step.detail && <p class="muted">{step.detail}</p>}
+            {step.detail && <p class="detail">{step.detail}</p>}
           </div>
         </li>
       ))
@@ -29,10 +29,10 @@ const { title, steps } = Astro.props;
 
 <style>
   .timeline {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: minmax(0, 240px) minmax(0, 1fr);
     gap: 24px 56px;
-    padding-block: clamp(56px, 8vw, 96px);
+    padding-block: clamp(48px, 7vw, 88px);
   }
 
   .timeline + .timeline {
@@ -40,26 +40,20 @@ const { title, steps } = Astro.props;
   }
 
   h2 {
-    flex: 0 0 min(260px, 100%);
-    font-size: clamp(28px, 3.4vw, 44px);
-    line-height: 1.05;
-    font-weight: 600;
-    letter-spacing: -0.04em;
+    font-size: clamp(24px, 3vw, 34px);
   }
 
   ol {
-    flex: 999 1 560px;
-    min-width: 0;
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
   li {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px 32px;
-    padding-block: 28px;
+    display: grid;
+    grid-template-columns: minmax(0, 190px) minmax(0, 1fr);
+    gap: 4px 32px;
+    padding-block: 24px;
     border-top: 1px solid var(--linha);
   }
 
@@ -69,25 +63,41 @@ const { title, steps } = Astro.props;
   }
 
   .period {
-    flex: 0 0 150px;
-    font-size: 15px;
-    padding-top: 6px;
+    padding-top: 4px;
+    font-family: var(--mono);
+    font-size: 14px;
+    color: var(--nevoa);
   }
 
-  li > div {
-    flex: 1 1 300px;
-    min-width: 0;
+  .current .period {
+    color: var(--coral);
   }
 
   h3 {
-    font-size: clamp(22px, 2.6vw, 32px);
-    line-height: 1.15;
-    font-weight: 500;
-    letter-spacing: -0.03em;
+    font-size: clamp(19px, 2.2vw, 24px);
+    line-height: 1.2;
   }
 
   .place {
     margin-top: 6px;
     color: var(--ceu);
+  }
+
+  .detail {
+    margin-top: 8px;
+    max-width: 62ch;
+    color: var(--nevoa);
+  }
+
+  @media (max-width: 860px) {
+    .timeline {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 560px) {
+    li {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 </style>

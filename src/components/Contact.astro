@@ -2,17 +2,28 @@
 import { profile, social } from '../data/site';
 ---
 
+<!-- Versão "papel" da marca: texto e cursor em marinho, nunca céu sobre papel. -->
 <section id="contato" class="contact">
-  <div class="orb glow" aria-hidden="true"></div>
-  <div class="wrap inner">
-    <h2>Vamos<br />conversar?</h2>
-    <a href={`mailto:${profile.email}`} class="btn btn--paper mail">{profile.email}</a>
+  <div class="wrap grid">
+    <div class="talk">
+      <h2>Vamos conversar<span class="cursor" aria-hidden="true"></span></h2>
+      <p>
+        Aberto a conversas sobre liderança de qualidade, arquitetura de testes, comunidades de QA e mentoria. Respondo
+        mais rápido por e-mail ou LinkedIn.
+      </p>
+      <div class="mail">
+        <a href={`mailto:${profile.email}`}>{profile.email}</a>
+        <button type="button" class="btn" data-copy={profile.email}>Copiar e-mail</button>
+      </div>
+      <p class="status" role="status" aria-live="polite" data-copy-status></p>
+    </div>
     <ul>
       {
         social.map((item) => (
           <li>
             <a href={item.href} rel="me noopener" target="_blank">
-              {item.label} ↗
+              <strong>{item.label}</strong>
+              <span>{item.handle}</span>
             </a>
           </li>
         ))
@@ -21,66 +32,140 @@ import { profile, social } from '../data/site';
   </div>
 </section>
 
+<script>
+  const button = document.querySelector<HTMLButtonElement>('[data-copy]');
+  const status = document.querySelector<HTMLElement>('[data-copy-status]');
+
+  button?.addEventListener('click', async () => {
+    if (!status) return;
+    try {
+      await navigator.clipboard.writeText(button.dataset.copy ?? '');
+      status.textContent = 'E-mail copiado.';
+    } catch {
+      status.textContent = 'Não deu para copiar. Selecione o e-mail e copie manualmente.';
+    }
+  });
+</script>
+
 <style>
   .contact {
-    position: relative;
-    overflow: hidden;
-    border-top: 1px solid var(--linha);
+    background: var(--papel);
+    color: var(--marinho);
   }
 
-  .glow {
-    width: min(620px, 90vw);
-    height: 420px;
-    left: 50%;
-    top: 120px;
-    translate: -50% 0;
-    background: var(--coral);
-    opacity: 0.36;
-    animation: pulse 9s ease-in-out infinite alternate;
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    align-items: end;
+    gap: clamp(40px, 6vw, 88px);
+    padding-block: var(--section);
   }
 
-  .inner {
-    position: relative;
-    padding-block: var(--section) clamp(80px, 9vw, 110px);
+  .talk {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: 40px;
-    text-align: center;
+    align-items: flex-start;
+    gap: 22px;
   }
 
   h2 {
-    font-size: clamp(44px, 9vw, 140px);
-    line-height: 0.92;
-    font-weight: 600;
-    letter-spacing: -0.06em;
+    font-size: clamp(34px, 5.6vw, 72px);
+    line-height: 1.02;
   }
 
-  .mail {
-    padding: 18px 34px;
+  .cursor {
+    background: var(--marinho);
+  }
+
+  .talk > p {
+    max-width: 52ch;
     font-size: 18px;
   }
 
-  ul {
+  .mail {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px 34px;
+    align-items: center;
+    gap: 12px 20px;
+  }
+
+  .mail a {
+    padding-block: 10px;
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: clamp(16px, 2vw, 21px);
+    letter-spacing: -0.03em;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
+    overflow-wrap: anywhere;
+  }
+
+  .mail a:hover,
+  li a:hover {
+    color: var(--marinho);
+    text-decoration-color: var(--coral);
+  }
+
+  .btn {
+    background: var(--marinho);
+    color: var(--papel);
+    min-height: 44px;
+    font-size: 14px;
+  }
+
+  .btn:hover {
+    background: var(--noite);
+  }
+
+  .status {
+    min-height: 1.6em;
+    margin-top: -10px;
+    font-size: 15px;
+  }
+
+  ul {
+    list-style: none;
     margin: 0;
     padding: 0;
-    list-style: none;
-    font-size: 16px;
   }
 
   li a {
-    display: inline-block;
-    padding-block: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 2px 16px;
+    padding-block: 16px;
+    border-top: 1px solid rgb(19 33 63 / 0.22);
+    text-decoration: underline transparent;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
   }
 
-  @keyframes pulse {
-    to {
-      scale: 1.2;
-      opacity: 0.5;
+  li:last-child a {
+    border-bottom: 1px solid rgb(19 33 63 / 0.22);
+  }
+
+  li strong {
+    font-family: var(--mono);
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    font-size: 20px;
+  }
+
+  li span {
+    font-family: var(--mono);
+    font-size: 14px;
+  }
+
+  :focus-visible {
+    outline-color: var(--marinho);
+  }
+
+  @media (max-width: 860px) {
+    .grid {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 </style>

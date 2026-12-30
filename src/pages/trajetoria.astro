@@ -5,10 +5,14 @@ import Timeline from '../components/Timeline.astro';
 import { career, education } from '../data/site';
 ---
 
-<Base title="Trajetória" description="Carreira e formação acadêmica de Emanuel Gomes.">
-  <PageHero eyebrow="01 · Trajetória" title="De onde vim, onde estou." lead="Carreira e formação acadêmica." />
+<Base title="Trajetória" description="Carreira e formação acadêmica de Emanuel Gomes, de trainee a líder de chapter de Quality Engineering.">
+  <PageHero
+    path="trajetoria"
+    title="Trajetória"
+    lead="De trainee a líder de chapter em 5 anos, passando por consultoria, startup e meios de pagamento."
+  />
   <div class="wrap">
-    <Timeline title="Profissional" steps={career} />
-    <Timeline title="Acadêmica" steps={education} />
+    <Timeline title="Carreira" steps={career} />
+    <Timeline title="Formação" steps={education} />
   </div>
 </Base>
