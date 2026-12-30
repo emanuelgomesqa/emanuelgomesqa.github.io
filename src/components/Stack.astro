@@ -1,0 +1,90 @@
+---
+import { stack } from '../data/site';
+---
+
+<section class="wrap stack" id="stack">
+  <div class="head">
+    <h2 class="section-title">Stack</h2>
+    <p class="lead">As ferramentas que uso, agrupadas pelo problema que cada grupo resolve.</p>
+  </div>
+  <ul class="groups">
+    {
+      stack.map((group) => (
+        <li>
+          <div>
+            <h3>{group.name}</h3>
+            <p>{group.text}</p>
+          </div>
+          <ul class="tools">
+            {group.tools.map((tool) => (
+              <li>{tool}</li>
+            ))}
+          </ul>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .stack {
+    padding-block: var(--section);
+  }
+
+  .head {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 36px;
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .groups > li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+    gap: 16px 48px;
+    padding-block: 26px;
+    border-top: 1px solid var(--linha);
+  }
+
+  .groups > li:last-child {
+    border-bottom: 1px solid var(--linha);
+  }
+
+  h3 {
+    font-size: 20px;
+  }
+
+  .groups p {
+    margin-top: 6px;
+    font-size: 16px;
+    color: var(--nevoa);
+  }
+
+  .tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: 8px;
+  }
+
+  .tools li {
+    padding: 6px 12px;
+    border: 1px solid var(--linha-forte);
+    border-radius: 4px;
+    font-family: var(--mono);
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  @media (max-width: 760px) {
+    .groups > li {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

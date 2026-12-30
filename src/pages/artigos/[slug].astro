@@ -16,7 +16,7 @@ const pillar = pillars.find((item) => item.code === artigo.data.pillar)?.name ??
 ---
 
 <Base title={artigo.data.title} description={artigo.data.description}>
-  <PageHero eyebrow={`${pillar} · ${formatDate(artigo.data.pubDate)}`} title={artigo.data.title} />
+  <PageHero meta={`${pillar} · ${formatDate(artigo.data.pubDate)}`} title={artigo.data.title} />
   <article class="wrap prose">
     <Content />
     <a href="/artigos/" class="back">← Todos os artigos</a>
@@ -33,17 +33,14 @@ const pillar = pillars.find((item) => item.code === artigo.data.pillar)?.name ??
 
   .prose :global(h2) {
     margin: 2.2em 0 0.6em;
-    font-size: 32px;
+    font-size: 28px;
     line-height: 1.15;
-    font-weight: 600;
-    letter-spacing: -0.03em;
   }
 
   .prose :global(h3) {
     margin: 1.8em 0 0.5em;
-    font-size: 24px;
+    font-size: 21px;
     line-height: 1.2;
-    font-weight: 600;
   }
 
   .prose :global(p),
@@ -69,7 +66,7 @@ const pillar = pillars.find((item) => item.code === artigo.data.pillar)?.name ??
   .prose :global(pre) {
     padding: 20px;
     border: 1px solid var(--linha);
-    border-radius: 12px;
+    border-radius: var(--radius);
     overflow-x: auto;
     font-size: 15px;
     line-height: 1.6;
@@ -77,7 +74,7 @@ const pillar = pillars.find((item) => item.code === artigo.data.pillar)?.name ??
 
   .prose :global(:not(pre) > code) {
     padding: 2px 6px;
-    border-radius: 6px;
+    border-radius: 4px;
     background: var(--marinho);
     font-size: 0.9em;
   }
@@ -86,7 +83,8 @@ const pillar = pillars.find((item) => item.code === artigo.data.pillar)?.name ??
     display: inline-block;
     margin-top: 40px;
     padding-block: 12px;
-    font-size: 16px;
+    font-family: var(--mono);
+    font-size: 15px;
     font-weight: 500;
   }
 </style>

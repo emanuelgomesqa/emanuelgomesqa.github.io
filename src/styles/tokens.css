@@ -9,9 +9,13 @@
   --linha: #24345c;
   --linha-forte: #2b3d69;
 
-  --font: 'Geist Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* JetBrains Mono é a fonte do logo: títulos, rótulos e tudo que é "código". */
+  --mono: 'JetBrains Mono Variable', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  /* Geist fica só no texto corrido, para leitura confortável. */
+  --sans: 'Geist Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-  --wrap: 1240px;
+  --wrap: 1180px;
   --gutter: clamp(20px, 5vw, 56px);
-  --section: clamp(88px, 12vw, 150px);
+  --section: clamp(72px, 10vw, 128px);
+  --radius: 6px;
 }

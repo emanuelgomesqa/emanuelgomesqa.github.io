@@ -1,64 +1,61 @@
 ---
+// Cabeçalho das páginas internas.
+// Com "path", o título segue o logo: "emanuel" + ".path" em coral + cursor.
+// Sem "path" (artigos, 404), mostra o título por extenso.
 interface Props {
-  eyebrow: string;
   title: string;
+  path?: string;
+  meta?: string;
   lead?: string;
 }
 
-const { eyebrow, title, lead } = Astro.props;
+const { title, path, meta, lead } = Astro.props;
 ---
 
 <section class="page-hero">
-  <div class="orb glow" aria-hidden="true"></div>
   <div class="wrap inner">
-    <p class="eyebrow">{eyebrow}</p>
-    <h1>{title}</h1>
-    {lead && <p class="lead muted">{lead}</p>}
+    {meta && <p class="descritor">{meta}</p>}
+    {
+      path ? (
+        <h1 class="as-logo" aria-label={title}>
+          <span aria-hidden="true">
+            emanuel<span class="path">.{path}</span>
+            <span class="cursor" />
+          </span>
+        </h1>
+      ) : (
+        <h1>{title}</h1>
+      )
+    }
+    {lead && <p class="lead">{lead}</p>}
   </div>
 </section>
 
 <style>
   .page-hero {
-    position: relative;
-    overflow: hidden;
     border-bottom: 1px solid var(--linha);
   }
 
-  .glow {
-    width: min(520px, 80vw);
-    aspect-ratio: 1;
-    right: -6%;
-    top: -180px;
-    background: var(--ceu);
-    opacity: 0.34;
-    animation: sway 12s ease-in-out infinite alternate;
-  }
-
   .inner {
-    position: relative;
     display: flex;
     flex-direction: column;
-    gap: 24px;
-    padding-block: clamp(170px, 20vw, 230px) clamp(56px, 8vw, 96px);
+    gap: 20px;
+    padding-block: clamp(56px, 9vw, 112px) clamp(40px, 6vw, 72px);
   }
 
   h1 {
-    font-size: clamp(44px, 9vw, 132px);
-    line-height: 0.94;
-    font-weight: 600;
-    letter-spacing: -0.06em;
+    font-size: clamp(30px, 5vw, 60px);
+    max-width: 22ch;
   }
 
-  .lead {
-    max-width: 560px;
-    font-size: 20px;
-    line-height: 1.55;
-    font-weight: 300;
+  .as-logo {
+    font-size: clamp(26px, 6.6vw, 84px);
+    max-width: none;
+    line-height: 1;
+    overflow-wrap: anywhere;
   }
 
-  @keyframes sway {
-    to {
-      transform: translate(-120px, 60px) scale(1.15);
-    }
+  .path {
+    color: var(--coral);
   }
 </style>

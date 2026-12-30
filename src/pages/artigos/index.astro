@@ -3,20 +3,44 @@ import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import RowList from '../../components/RowList.astro';
 import { getArtigos, formatDate } from '../../lib/artigos';
-import { pillars } from '../../data/site';
+import { pillars, social } from '../../data/site';
 
 const artigos = await getArtigos();
 const pillarName = (code: string) => pillars.find((pillar) => pillar.code === code)?.name ?? code;
+const medium = social.find((item) => item.label === 'Medium');
 
 const rows = artigos.map((artigo) => ({
   title: artigo.data.title,
   meta: `${pillarName(artigo.data.pillar)} · ${formatDate(artigo.data.pubDate)}`,
+  detail: artigo.data.description,
   href: `/artigos/${artigo.id}/`,
-  cta: 'Ler',
 }));
 ---
 
 <Base title="Artigos" description="Artigos de Emanuel Gomes sobre qualidade de software, automação, IA e liderança.">
-  <PageHero eyebrow="04 · Artigos" title="Opinião com argumento." lead="Para você aplicar na próxima sprint." />
-  <RowList rows={rows} empty="O primeiro artigo sai em breve." />
+  <PageHero path="artigos" title="Artigos" lead="O que aprendi liderando qualidade, escrito para você aplicar na próxima sprint." />
+  {
+    rows.length > 0 ? (
+      <RowList rows={rows} />
+    ) : (
+      <div class="wrap empty">
+        <p class="lead">Ainda não publiquei artigos aqui. Por enquanto, meus textos estão no Medium.</p>
+        {medium && (
+          <a href={medium.href} class="btn btn--coral" target="_blank" rel="noopener">
+            Ler no Medium
+          </a>
+        )}
+      </div>
+    )
+  }
 </Base>
+
+<style>
+  .empty {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    padding-block: clamp(40px, 6vw, 72px) var(--section);
+  }
+</style>
